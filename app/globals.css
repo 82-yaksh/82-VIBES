@@ -1,0 +1,226 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Dark Neon Cyberpunk Theme */
+  --background: 260 20% 5%;
+  --foreground: 0 0% 95%;
+  --card: 260 15% 10%;
+  --card-foreground: 0 0% 95%;
+  --popover: 260 18% 8%;
+  --popover-foreground: 0 0% 95%;
+  --primary: 320 85% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 260 15% 15%;
+  --secondary-foreground: 0 0% 90%;
+  --muted: 260 12% 18%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 185 75% 55%;
+  --accent-foreground: 0 0% 5%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 260 20% 20%;
+  --input: 260 15% 15%;
+  --ring: 320 85% 55%;
+  --chart-1: 320 85% 55%;
+  --chart-2: 185 75% 55%;
+  --chart-3: 145 70% 50%;
+  --chart-4: 45 80% 55%;
+  --chart-5: 25 75% 50%;
+  --radius: 0.75rem;
+  
+  /* Neon Glow Colors */
+  --neon-pink: hsl(320 85% 55%);
+  --neon-cyan: hsl(185 75% 60%);
+  --neon-purple: hsl(280 70% 55%);
+  --neon-green: hsl(145 70% 50%);
+  --neon-orange: hsl(25 85% 55%);
+}
+
+.dark {
+  --background: 260 20% 5%;
+  --foreground: 0 0% 95%;
+  --card: 260 15% 10%;
+  --card-foreground: 0 0% 95%;
+  --popover: 260 18% 8%;
+  --popover-foreground: 0 0% 95%;
+  --primary: 320 85% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 260 15% 15%;
+  --secondary-foreground: 0 0% 90%;
+  --muted: 260 12% 18%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 185 75% 55%;
+  --accent-foreground: 0 0% 5%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 260 20% 20%;
+  --input: 260 15% 15%;
+  --ring: 320 85% 55%;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --color-neon-pink: var(--neon-pink);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-purple: var(--neon-purple);
+  --color-neon-green: var(--neon-green);
+  --color-neon-orange: var(--neon-orange);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Neon Glow Utilities */
+.neon-glow-pink {
+  box-shadow: 0 0 5px var(--neon-pink),
+              0 0 10px var(--neon-pink),
+              0 0 20px var(--neon-pink),
+              0 0 40px var(--neon-pink);
+}
+
+.neon-glow-cyan {
+  box-shadow: 0 0 5px var(--neon-cyan),
+              0 0 10px var(--neon-cyan),
+              0 0 20px var(--neon-cyan),
+              0 0 40px var(--neon-cyan);
+}
+
+.neon-text-pink {
+  text-shadow: 0 0 5px var(--neon-pink),
+               0 0 10px var(--neon-pink),
+               0 0 20px var(--neon-pink);
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 5px var(--neon-cyan),
+               0 0 10px var(--neon-cyan),
+               0 0 20px var(--neon-cyan);
+}
+
+/* Animated Grid Background */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(255, 0, 128, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 128, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: grid-move 20s linear infinite;
+}
+
+@keyframes grid-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+/* Pulse Animation */
+@keyframes neon-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Wave Animation for Audio Visualizer */
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-wave {
+  animation: wave 0.5s ease-in-out infinite;
+}
+
+/* Gradient border effect */
+.gradient-border {
+  position: relative;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan), var(--neon-purple));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+/* Gradient shift animation for buttons */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
